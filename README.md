@@ -103,16 +103,45 @@ Well-designed ingestion pipelines assume failure is inevitable and are built to 
 
 ---
 
-## 4. Case Study: Designing Ingestion for an AI-Powered Product (5 min)
+## 4. Case Study: Designing a Real Ingestion Strategy (5 min)
 
-A company is building an **AI-powered recommendation system**.
+### Context
 
-- User interactions are generated continuously
-- Models are retrained weekly
-- Product teams need daily metrics
-- Systems must support monitoring and auditing
+You are joining a data team at a **digital marketplace** (e.g., Airbnb, Uber Eats).  
+The team is building an **AI-driven recommendation system** that uses both historical data and real-time signals.
 
-This scenario illustrates how batch and streaming ingestion coexist within a single AI system.
+---
+
+### Data Sources
+
+| Source | Frequency |
+|------|-----------|
+| User events (clicks, views) | Continuous |
+| Transactions | Continuous |
+| Product catalog | Daily |
+| Historical logs | Static |
+
+---
+
+### Task (Think Fast)
+
+Working individually or in pairs:
+
+1. **Decide** which data sources require **streaming ingestion** and which can use **batch ingestion**.
+2. **Sketch a simple ingestion flow** showing:
+   - Streaming paths
+   - Batch paths
+   - A shared data platform
+
+> No tools. No code. Focus on design decisions.
+
+---
+
+### Quick Discussion Prompts
+
+- Which data breaks the system if delayed?
+- Which data is safe to process later?
+- Where would monitoring matter most?
 
 ---
 
