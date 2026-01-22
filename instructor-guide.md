@@ -1,81 +1,188 @@
-# **Module Name: Instructor Guide**
+# Data Ingestion and Pipeline Foundations for AI Systems  
+## Instructor Guide
 
-**Module Time:** # minutes
-
----
-
-**What This Module is About:**  
-One to two sentences explaining what this module is about. 
-
-**Core Objectives:**  
-- List
-- Objectives
-- Here
-
-**Must-Hit Topics:**  
-- Key
-- Topics
-- To
-- Cover
+**Module Time:** 120 minutes  
+**Format:** Instructor-Led  
 
 ---
 
-## 1. **Section 1 Title Here**
-**(Time: ~# minutes)**
+## What This Module is About
 
--   **Purpose:** One sentence about why this section matters. 
-
--   **Talking Points:**
-    -   List key talking points here
-    -   List key talking points here
-    -   List key talking points here
-
--   **Teaching Tips:**
-    -   List teach tips here   
+This module introduces data ingestion as the foundation of AI systems, focusing on how design decisions around ingestion directly impact analytics, model training, and real-time AI use cases.
 
 ---
 
-## 2. **Section 2 Title Here**
-**(Time: ~# minutes)**
+## Core Objectives
 
--   **Purpose:** One sentence about why this section matters. 
-
--   **Talking Points:**
-    -   List key talking points here
-    -   List key talking points here
-    -   List key talking points here
-
--   **Teaching Tips:**
-    -   List teach tips here   
+- Reinforce ingestion as the entry point of the AI data lifecycle
+- Apply batch and streaming concepts specifically to ingestion design
+- Help learners reason about ingestion pipelines as production systems
+- Practice architectural decision-making through a short, hands-on case study
 
 ---
 
-## 3. **Section 3 Title Here**
-**(Time: ~# minutes)**
+## Must-Hit Topics
 
--   **Purpose:** One sentence about why this section matters. 
-
--   **Talking Points:**
-    -   List key talking points here
-    -   List key talking points here
-    -   List key talking points here
-
--   **Teaching Tips:**
-    -   List teach tips here   
-
-<!-- NOTE FOR LED: Please add more sections as needed. Delete this note when you're done. -->
+- Ingestion’s role in the AI data lifecycle
+- Batch vs. streaming ingestion (applied perspective)
+- Core components of an ingestion pipeline
+- Observability and failure awareness
+- Design trade-offs in real AI systems
 
 ---
 
-## **Wrap-Up Reflection**
-**(Time: ~2 minute)**
+## Session Timing Overview
 
--   **Key Takeaways:**
+| Segment | Duration |
+|------|---------:|
+| Theory (Sections 1–4) | 45 min |
+| Break | 10 min |
+| Lab | 60 min |
+| Wrap-Up | 5 min |
+| **Total** | **120 min** |
 
-    -   Always include three key takeaways 
-    -   Always include three key takeaways 
-    -   Always include three key takeaways 
+---
 
--   **Next Steps:** One sentence explaining what will happen next after this module is complete. (Do they go onto a lab, a new module of theory, etc.) 
+## Teaching Flow & Instructor Notes
+
+---
+
+## 1. Why Data Ingestion Matters in AI Systems (15 min)
+
+**Purpose:**  
+Set the mental model: ingestion is not “just data movement,” it determines everything downstream.
+
+**Instructor Actions:**
+- Reconnect learners to the AI data lifecycle from Module 1
+- Emphasize that ingestion failures often surface later as model or analytics issues
+
+**Visual Cue:**  
+👉 Show the **AI Data Lifecycle** slide with **Generate** and **Collect** highlighted.
+
+**Teaching Tip 💡**  
+Ask:  
+> “If this part breaks silently, when do we usually notice?”
+
+**Check-in ✅**
+- Why is ingestion considered the foundation of AI systems?
+- What downstream components depend most on ingestion quality?
+
+---
+
+## 2. Ingestion Design Patterns: Applying Batch and Streaming (15 min)
+
+**Purpose:**  
+Revisit batch and streaming *only* as ingestion design choices, not as new concepts.
+
+**Instructor Actions:**
+- Explicitly state this is an applied revisit, not a reintroduction
+- Focus on latency, cost, and operational trade-offs
+
+**Visual Cues:**  
+👉 Batch Ingestion Flow slide  
+👉 Streaming Ingestion Flow slide (shown immediately after)
+
+**Teaching Tip 💡**  
+Use comparison language:
+> “Same system, different ingestion decisions.”
+
+**Check-in ✅**
+- Which ingestion pattern introduces more operational complexity?
+- Which pattern is more tolerant of delay?
+
+---
+
+## 3. Anatomy of a Data Ingestion Pipeline (10 min)
+
+**Purpose:**  
+Shift learners from thinking in “jobs” to thinking in “systems with responsibilities.”
+
+**Instructor Actions:**
+- Walk through each pipeline component at a high level
+- Emphasize observability as a cross-cutting concern
+
+**Visual Cue:**  
+👉 **Ingestion Pipeline Anatomy** diagram
+
+**Teaching Tip 💡**  
+Point to Monitoring & Observability and say:
+> “This is usually added last — and that’s the problem.”
+
+**Check-in ✅**
+- Which component is most critical for data quality?
+- Where would failures be hardest to detect?
+
+---
+
+## 4. Case Study: Designing a Real Ingestion Strategy (5 min)
+
+**Purpose:**  
+Activate hands-on architectural thinking without tools or code.
+
+**Instructor Actions:**
+- Present the case quickly
+- Emphasize speed and intuition over perfection
+
+**Visual Cue:**  
+👉 **Case Study Ingestion Canvas** (incomplete diagram)
+
+**How to Run It:**
+- Learners work individually or in pairs
+- They classify data sources as batch or streaming
+- They sketch a simple ingestion flow
+
+**Teaching Tip 💡**  
+Do not validate “right answers.” Push reasoning instead.
+
+**Discussion Prompts:**
+- What breaks if streaming ingestion is delayed?
+- Which data is safest to batch?
+- Where would you add monitoring first?
+
+---
+
+## 5. Break (10 min)
+
+Encourage learners to step away from the screen.
+
+---
+
+## 6. Lab (60 min)
+
+**Purpose:**  
+Translate ingestion concepts into hands-on implementation.
+
+**Instructor Role:**
+- Guide learners through the lab setup
+- Reinforce ingestion concepts from the lecture
+- Watch for confusion around where ingestion ends and transformation begins
+
+**Teaching Tip 💡**  
+If learners get stuck in tools, redirect:
+> “What is this component responsible for in the pipeline?”
+
+---
+
+## 7. Wrap-Up and Reflection (5 min)
+
+**Key Takeaways to Reinforce:**
+- Ingestion decisions shape AI system behavior
+- Batch and streaming are complementary, not competing
+- Reliable ingestion requires observability and resilience
+
+**Looking Ahead:**  
+Next module: **Data Transformation and Orchestration** — what happens *after* data lands.
+
+**Final Check-in ✅**
+- What ingestion decision had the biggest impact in today’s case?
+- What would you design differently for a low-latency AI system?
+
+---
+
+## Instructor Resources
+
+- Designing Data-Intensive Applications – Martin Kleppmann  
+- Cloud Architecture: Batch vs. Streaming (AWS / GCP)  
+- Internal lab documentation
 
 ---
