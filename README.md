@@ -105,6 +105,9 @@ Well-designed ingestion pipelines assume failure is inevitable and are built to 
 
 ## 4. Case Study: Designing a Real Ingestion Strategy (5 min)
 
+<img width="362" height="360" alt="image" src="https://git.generalassemb.ly/user-attachments/assets/b9d688af-8c83-4cb8-8dd1-627152a5a240" />
+
+
 ### Context
 
 You are joining a data team at a **digital marketplace** (e.g., Airbnb, Uber Eats).  
