@@ -1,4 +1,4 @@
-# Data Ingestion and Pipeline Foundations for AI Systems  
+## Data Ingestion and Pipeline Basics
 ## Instructor Guide
 
 **Module Time:** 120 minutes  
