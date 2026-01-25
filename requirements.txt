@@ -1,0 +1,5 @@
+# Requirements for Lesson 03: Data Ingestion and Pipeline Foundations
+# Practice Problems
+# Install with: pip install -r requirements.txt
+
+pandas>=2.0.0
