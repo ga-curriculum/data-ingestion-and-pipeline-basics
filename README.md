@@ -265,6 +265,8 @@ time.sleep(2 ** attempt + random.uniform(0, 1))  # exponential backoff
 
 ## 8. Lab (60 min)
 
+In practice, data engineers increasingly use AI assistants as **copilots** — to generate ingestion code, validate schemas, suggest retry strategies, and analyze pipeline failures — while retaining full control over design and execution.
+
 ### Objective
 
 Implement a batch ingestion pipeline in Python that moves data from a local file into a data lake raw layer, applying partitioning and safe re-run practices.
@@ -279,6 +281,7 @@ Implement a batch ingestion pipeline in Python that moves data from a local file
 - batch pipelines must be reproducible and observable  
 - raw data should be immutable  
 - ingestion design prevents downstream AI failures  
+- AI can be used to **augment ingestion workflows**, supporting faster development, better validation, and more reliable operational behavior.
 
 ---
 
