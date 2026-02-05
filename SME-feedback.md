@@ -99,6 +99,8 @@ Would connect well to the "observability" emphasis.
 
 ## Alignment with Lab Requirements
 
+- Mention that engineers often use AI assistants to generate ingestion code, validate schemas, and analyze failures — while keeping design ownership.
+
 Based on the pacing guide, the lab for this lesson is "Batch Data Ingestion Pipeline." The theory should prepare students for:
 
 | Lab Requirement | Covered in Theory? |
