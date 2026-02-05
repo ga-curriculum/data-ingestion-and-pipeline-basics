@@ -113,6 +113,9 @@ A production-grade batch ingestion pipeline is responsible for more than data mo
 - **Observability**  
   Ingestion pipelines should emit signals such as row counts, success/failure status, and basic logs to make issues visible.
 
+<img width="689" height="394" alt="image" src="https://git.generalassemb.ly/user-attachments/assets/99545320-3a88-4cc9-b5df-45645d818218" />
+
+
 ---
 
 ### Canonical Raw Layer Layout
