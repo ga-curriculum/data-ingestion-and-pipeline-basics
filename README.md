@@ -120,7 +120,8 @@ A production-grade batch ingestion pipeline is responsible for more than data mo
 
 ### Canonical Raw Layer Layout
 
-<img width="398" height="289" alt="image" src="https://git.generalassemb.ly/user-attachments/assets/85e9e68b-035b-4afd-a430-1d40beb37ffa" />
+<img width="619" height="397" alt="image" src="https://git.generalassemb.ly/user-attachments/assets/dfae0328-1662-43dd-bf46-cab9486884ff" />
+
 
 ### Why this layout matters
 
