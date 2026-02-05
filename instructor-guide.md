@@ -1,187 +1,190 @@
-## Data Ingestion and Pipeline Basics
-## Instructor Guide
+# Data Ingestion and Pipeline Basics: Instructor Guide
 
-**Module Time:** 120 minutes  
-**Format:** Instructor-Led  
+**Module Time:** 120 minutes
 
 ---
 
-## What This Module is About
+## What This Module Is About
 
-This module introduces data ingestion as the foundation of AI systems, focusing on how design decisions around ingestion directly impact analytics, model training, and real-time AI use cases.
+This module introduces **data ingestion as the formal entry point of an AI data platform**.  
+Learners move from architectural concepts (Modules 1–2) into **hands-on pipeline design and implementation**, using Python to build a production-style batch ingestion flow.
+
+The focus is not tooling mastery, but **design correctness**, **reproducibility**, and **preparation for automation**.
 
 ---
 
 ## Core Objectives
 
-- Reinforce ingestion as the entry point of the AI data lifecycle
-- Apply batch and streaming concepts specifically to ingestion design
-- Help learners reason about ingestion pipelines as production systems
-- Practice architectural decision-making through a short, hands-on case study
+By the end of this module, learners should be able to:
+
+- Explain ingestion as a contract, not just data movement
+- Identify sources, sinks, and ingestion responsibilities
+- Design a batch ingestion pipeline suitable for production
+- Implement a safe, re-runnable ingestion script in Python
+- Reason about failure handling and observability
+- Prepare ingestion logic for future orchestration and scaling
 
 ---
 
 ## Must-Hit Topics
 
-- Ingestion’s role in the AI data lifecycle
-- Batch vs. streaming ingestion (applied perspective)
-- Core components of an ingestion pipeline
-- Observability and failure awareness
-- Design trade-offs in real AI systems
+- Ingestion as part of the AI lifecycle
+- Batch ingestion design patterns
+- Raw layer layout and immutability
+- Validation, retries, and observability
+- Tool awareness without tool dependence
+- Real-world ingestion failure scenarios
 
 ---
 
-## Session Timing Overview
+## 1. What Data Ingestion Really Means in Production  
+**Time:** ~8 minutes
 
-| Segment | Duration |
-|------|---------:|
-| Theory (Sections 1–4) | 45 min |
-| Break | 10 min |
-| Lab | 60 min |
-| Wrap-Up | 5 min |
-| **Total** | **120 min** |
+### Purpose
+Reframe ingestion as an **architectural boundary** rather than a script.
 
----
+### Talking Points
+- Ingestion defines how data enters the system
+- Bad ingestion decisions propagate into ML failures
+- Ingestion enables reproducibility and reprocessing
+- Models are downstream consumers of ingestion quality
 
-## Teaching Flow & Instructor Notes
-
----
-
-## 1. Why Data Ingestion Matters in AI Systems (15 min)
-
-**Purpose:**  
-Set the mental model: ingestion is not “just data movement,” it determines everything downstream.
-
-**Instructor Actions:**
-- Reconnect learners to the AI data lifecycle from Module 1
-- Emphasize that ingestion failures often surface later as model or analytics issues
-
-**Visual Cue:**  
-👉 Show the **AI Data Lifecycle** slide with **Generate** and **Collect** highlighted.
-
-**Teaching Tip 💡**  
-Ask:  
-> “If this part breaks silently, when do we usually notice?”
-
-**Check-in ✅**
-- Why is ingestion considered the foundation of AI systems?
-- What downstream components depend most on ingestion quality?
+### Teaching Tips
+- Ask: *“What happens if we need to reprocess data from 3 months ago?”*
+- Reinforce: ingestion errors are harder to fix later than modeling errors
 
 ---
 
-## 2. Ingestion Design Patterns: Applying Batch and Streaming (15 min)
+## 2. Sources, Sinks, and Ingestion Contracts  
+**Time:** ~8 minutes
 
-**Purpose:**  
-Revisit batch and streaming *only* as ingestion design choices, not as new concepts.
+### Purpose
+Introduce ingestion as a **contract between systems**.
 
-**Instructor Actions:**
-- Explicitly state this is an applied revisit, not a reintroduction
-- Focus on latency, cost, and operational trade-offs
+### Talking Points
+- Sources vs sinks
+- Why schemas, formats, and layout matter
+- How implicit contracts cause downstream failures
 
-**Visual Cues:**  
-👉 Batch Ingestion Flow slide  
-👉 Streaming Ingestion Flow slide (shown immediately after)
-
-**Teaching Tip 💡**  
-Use comparison language:
-> “Same system, different ingestion decisions.”
-
-**Check-in ✅**
-- Which ingestion pattern introduces more operational complexity?
-- Which pattern is more tolerant of delay?
+### Teaching Tips
+- Ask learners to identify hidden assumptions in ingestion scripts
+- Emphasize that contracts exist even if undocumented
 
 ---
 
-## 3. Anatomy of a Data Ingestion Pipeline (10 min)
+## 3. Designing a Batch Ingestion Pipeline  
+**Time:** ~10 minutes
 
-**Purpose:**  
-Shift learners from thinking in “jobs” to thinking in “systems with responsibilities.”
+### Purpose
+Teach ingestion **responsibilities**, not just mechanics.
 
-**Instructor Actions:**
-- Walk through each pipeline component at a high level
-- Emphasize observability as a cross-cutting concern
+### Talking Points
+- Ingestion layer vs transformation layer
+- Validation as first line of defense
+- Partitioning for reprocessing
+- Failure handling vs silent corruption
+- Observability signals (counts, logs, status)
 
-**Visual Cue:**  
-👉 **Ingestion Pipeline Anatomy** diagram
-
-**Teaching Tip 💡**  
-Point to Monitoring & Observability and say:
-> “This is usually added last — and that’s the problem.”
-
-**Check-in ✅**
-- Which component is most critical for data quality?
-- Where would failures be hardest to detect?
+### Teaching Tips
+- Walk slowly through each responsibility
+- Tie each one to a real production failure you’ve seen
 
 ---
 
-## 4. Case Study: Designing a Real Ingestion Strategy (5 min)
+## 4. Python Ingestion Walkthrough  
+**Time:** ~14 minutes
 
-**Purpose:**  
-Activate hands-on architectural thinking without tools or code.
+### Purpose
+Bridge design to implementation.
 
-**Instructor Actions:**
-- Present the case quickly
-- Emphasize speed and intuition over perfection
+### Talking Points
+- Why paths are deterministic
+- Why raw data is immutable
+- Why Parquet is used
+- Why pipelines must fail fast
 
-**Visual Cue:**  
-👉 **Case Study Ingestion Canvas** (incomplete diagram)
-
-**How to Run It:**
-- Learners work individually or in pairs
-- They classify data sources as batch or streaming
-- They sketch a simple ingestion flow
-
-**Teaching Tip 💡**  
-Do not validate “right answers.” Push reasoning instead.
-
-**Discussion Prompts:**
-- What breaks if streaming ingestion is delayed?
-- Which data is safest to batch?
-- Where would you add monitoring first?
+### Teaching Tips
+- Read the code line by line
+- Ask: *“What breaks if we remove this line?”*
+- Emphasize that this code is **automation-ready**
 
 ---
 
-## 5. Break (10 min)
+## 5. Tool Awareness (Conceptual Only)  
+**Time:** ~3 minutes
 
-Encourage learners to step away from the screen.
+### Purpose
+Anchor concepts to real-world tools without diving into usage.
 
----
+### Talking Points
+- Patterns remain stable, tools change
+- Batch vs streaming ecosystems
+- Why orchestration comes later
 
-## 6. Lab (60 min)
-
-**Purpose:**  
-Translate ingestion concepts into hands-on implementation.
-
-**Instructor Role:**
-- Guide learners through the lab setup
-- Reinforce ingestion concepts from the lecture
-- Watch for confusion around where ingestion ends and transformation begins
-
-**Teaching Tip 💡**  
-If learners get stuck in tools, redirect:
-> “What is this component responsible for in the pipeline?”
+### Teaching Tips
+- Explicitly say: *“You are not expected to know these yet.”*
 
 ---
 
-## 7. Wrap-Up and Reflection (5 min)
+## 6. Case Study: Stripe API Rate Limit Crisis  
+**Time:** ~5 minutes
 
-**Key Takeaways to Reinforce:**
-- Ingestion decisions shape AI system behavior
-- Batch and streaming are complementary, not competing
-- Reliable ingestion requires observability and resilience
+### Purpose
+Demonstrate **real production failure and recovery patterns**.
 
-**Looking Ahead:**  
-Next module: **Data Transformation and Orchestration** — what happens *after* data lands.
+### Key Message
+The goal is **reasoning**, not replication.
 
-**Final Check-in ✅**
-- What ingestion decision had the biggest impact in today’s case?
-- What would you design differently for a low-latency AI system?
+### Talking Points
+- Why rate limits break naive ingestion
+- Why retries, idempotency, and DLQs matter
+- Business impact of incomplete data
+
+### Teaching Tips
+- Clarify: *“You will NOT implement this today.”*
+- Ask learners to identify which principles they already learned apply here
+
+---
+
+## 7. Lab Transition  
+**Time:** ~60 minutes
+
+### Purpose
+Apply batch ingestion concepts in practice.
+
+### Talking Points
+- Focus on layout, safety, and re-runnability
+- Not about speed or optimization
+- This lab is the foundation for automation later
 
 ---
 
-## Instructor Resources
-- [Google – *Rules of Machine Learning*](https://developers.google.com/machine-learning/guides/rules-of-ml) 
-- [Martin Kleppmann – *Designing Data-Intensive Applications*](https://dataintensive.net/)
-- [Sculley et al. – *Hidden Technical Debt in Machine Learning Systems*](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf)
+## Wrap-Up and Course Connection  
+**Time:** ~5 minutes
+
+### Key Takeaways
+- Ingestion defines the entry point of the platform
+- Raw data must be immutable and reproducible
+- Validation and observability are non-optional
+- Good ingestion prevents ML failures
+
+### Next Steps
+- Next module: **Building Reliable Data Pipelines with Automation**
+- Learners will orchestrate ingestion logic instead of running scripts manually
 
 ---
+
+## Instructor Notes
+
+- Do not rush the code walkthrough
+- Encourage questions about *why*, not *how*
+- Reinforce architectural thinking throughout
+
+---
+
+## Resources
+- [Python `requests` Documentation](https://requests.readthedocs.io/en/latest/) – HTTP library fundamentals
+- [REST API Tutorial](https://restfulapi.net/) – API design and consumption patterns
+- [Airbyte Documentation – *Connector Development*](https://docs.airbyte.com/connector-development/) – Modern ELT patterns
+- [Stitch Fix Tech Blog – *Building Reliable Data Pipelines*](https://multithreaded.stitchfix.com/blog/2016/03/16/engineers-shouldnt-write-etl/) – When NOT to write custom ingestion
+- [AWS – *Incremental Data Loading Strategies*](https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/patterns-list.html) – Change data capture patterns
