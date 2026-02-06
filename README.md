@@ -265,12 +265,6 @@ time.sleep(2 ** attempt + random.uniform(0, 1))  # exponential backoff
 
 ## 8. Lab (60 min)
 
-In practice, data engineers increasingly use AI assistants as **copilots** — to generate ingestion code, validate schemas, suggest retry strategies, and analyze pipeline failures — while retaining full control over design and execution.
-
-### Objective
-
-Implement a batch ingestion pipeline in Python that moves data from a local file into a data lake raw layer, applying partitioning and safe re-run practices.
-
 ---
 
 ## 9. Wrap-Up and Course Connection (5 min)
