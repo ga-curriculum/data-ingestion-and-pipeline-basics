@@ -147,15 +147,6 @@ The goal is **reasoning**, not replication.
 ---
 
 ## 7. Lab Transition  
-**Time:** ~60 minutes
-
-### Purpose
-Apply batch ingestion concepts in practice.
-
-### Talking Points
-- Focus on layout, safety, and re-runnability
-- Not about speed or optimization
-- This lab is the foundation for automation later
 
 ---
 
